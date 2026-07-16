@@ -14,6 +14,11 @@ var intro =
     '<br></br>できる限り速く、かつミスを最小限に抑えて進んでください。' +
     'EキーかPキーを押して次に進んでください</p>',
   cont_key: ['e', 'p'],
+  on_trial_start: function()
+  {
+    $('div.left-side').empty();
+    $('div.right-side').empty();
+  }
 };
 
 
@@ -83,6 +88,11 @@ var rev_instructions =
     '<br></br>スペースキーを押して次に進んでください</p>',
   timing_post_trial: 2000,
   cont_key: ['space'],
+  on_trial_start: function()
+  {
+    $('div.left-side').empty();
+    $('div.right-side').empty();
+  }
 };
 
 
@@ -549,6 +559,12 @@ var debrief =
 
       '</p>'
     );
+  },
+
+  on_trial_start: function()
+  {
+    $("div.left-side").empty();
+    $("div.right-side").empty();
   },
 
   cont_key: ["space"]

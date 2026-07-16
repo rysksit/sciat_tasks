@@ -1,5 +1,6 @@
 /* ============This code is based on jsPsych (de Leeuw, J. R. (2015). jsPsych: A JavaScript library for creating behavioral experiments in a web browser. Behavior Research Methods, 47(1), 1-12. doi:10.3758/s13428-014-0458-y.)=============== */
-/* ============To make this code, We refer to Daniel Phipps's website (https://www.danielphipps.info/resources/sc-iat-in-jspsych), the code (https://zenodo.org/records/4042176) and SC-IAT methodologcal paper ( Karpinski, A., & Steinman, R. B. (2006). The Single Category Implicit Association Test as a measure of implicit social cognition. Journal of Personality and Soial Psychology, 91(1), 16–32.)=============== */
+/* ============To make this code, We refer to Daniel Phipps's website (https://www.danielphipps.info/resources/sc-iat-in-jspsych), the code and SC-IAT methodologcal paper ( Karpinski, A., & Steinman, R. B. (2006). The Single Category Implicit Association Test as a measure of implicit social cognition. Journal of Personality and Soial Psychology, 91(1), 16–32.)=============== */
+
 var intro =
 {
   type: "text",
@@ -13,6 +14,11 @@ var intro =
     '<br></br>できる限り速く、かつミスを最小限に抑えて進んでください。' +
     'EキーかPキーを押して次に進んでください</p>',
   cont_key: ['e', 'p'],
+  on_trial_start: function()
+  {
+    $('div.left-side').empty();
+    $('div.right-side').empty();
+  }
 };
 
 
@@ -81,6 +87,11 @@ var rev_instructions =
     '<br></br>スペースキーを押して次に進んでください</p>',
   timing_post_trial: 2000,
   cont_key: ['space'],
+  on_trial_start: function()
+  {
+    $('div.left-side').empty();
+    $('div.right-side').empty();
+  }
 };
 
 
@@ -546,6 +557,12 @@ var debrief =
 
       '</p>'
     );
+  },
+
+  on_trial_start: function()
+  {
+    $("div.left-side").empty();
+    $("div.right-side").empty();
   },
 
   cont_key: ["space"]
