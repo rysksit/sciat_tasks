@@ -1,5 +1,20 @@
 /* ============This code is based on jsPsych (de Leeuw, J. R. (2015). jsPsych: A JavaScript library for creating behavioral experiments in a web browser. Behavior Research Methods, 47(1), 1-12. doi:10.3758/s13428-014-0458-y.)=============== */
 /* ============To make this code, We refer to Daniel Phipps's website (https://www.danielphipps.info/resources/sc-iat-in-jspsych), the code (https://zenodo.org/records/4042176) and SC-IAT methodologcal paper ( Karpinski, A., & Steinman, R. B. (2006). The Single Category Implicit Association Test as a measure of implicit social cognition. Journal of Personality and Soial Psychology, 91(1), 16–32.)=============== */
+function clear_sides()
+{
+  var left = document.querySelectorAll("div.left-side");
+  var right = document.querySelectorAll("div.right-side");
+
+  for (var i = 0; i < left.length; i++)
+  {
+    left[i].innerHTML = "";
+  }
+
+  for (var j = 0; j < right.length; j++)
+  {
+    right[j].innerHTML = "";
+  }
+}
 
 var intro =
 {
@@ -16,8 +31,7 @@ var intro =
   cont_key: ['e', 'p'],
   on_trial_start: function()
   {
-    $('div.left-side').empty();
-    $('div.right-side').empty();
+    clear_sides();
   }
 };
 
@@ -90,8 +104,7 @@ var rev_instructions =
   cont_key: ['space'],
   on_trial_start: function()
   {
-    $('div.left-side').empty();
-    $('div.right-side').empty();
+    clear_sides();
   }
 };
 
@@ -563,8 +576,7 @@ var debrief =
 
   on_trial_start: function()
   {
-    $("div.left-side").empty();
-    $("div.right-side").empty();
+    clear_sides();
   },
 
   cont_key: ["space"]
