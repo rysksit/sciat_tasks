@@ -565,7 +565,7 @@ var debrief =
     $("div.right-side").empty();
   },
 
-  cont_key: ["space"]
+  cont_key: [32]
 };
 
 var timeline = [];
