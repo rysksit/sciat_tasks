@@ -437,7 +437,7 @@ var sciat_result = null;
 
 var debrief =
 {
-  type: "text",
+  type: "survey-text",
 
   data: {
     trial_name: "debrief"
@@ -565,7 +565,8 @@ var debrief =
     $("div.right-side").empty();
   },
 
-  cont_key: [32]
+  button_html: '<button class="jspsych-btn">%choice%</button>',
+  choices: ["次へ"]
 };
 
 var timeline = [];
