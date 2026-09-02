@@ -438,7 +438,7 @@ var sciat_result = null;
 
 var debrief =
 {
-  type: "survey-text",
+  type: "text",
 
   data: {
     trial_name: "debrief"
