@@ -534,8 +534,7 @@ var debrief =
     $("div.right-side").empty();
   },
 
-  button_html: '<button class="jspsych-btn">%choice%</button>',
-  choices: ["次へ"]
+  cont_key: ['space']
 };
 
 var timeline = [];
